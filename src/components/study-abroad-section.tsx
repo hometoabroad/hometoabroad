@@ -13,6 +13,19 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
+const countries = [
+  "Australia",
+  "New Zealand",
+  "Canada",
+  "UK",
+  "USA",
+  "Italy",
+  "Austria",
+  "Czech Republic",
+  "Scotland",
+  "Malaysia",
+];
+
 export default function StudyAbroadSection() {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
@@ -42,8 +55,9 @@ export default function StudyAbroadSection() {
             </h2>
             <p className="text-[#64748b] mb-8 leading-relaxed font-[family-name:var(--font-inter)]">
               Studying abroad opens doors to world-class education, global career
-              opportunities, and unforgettable cultural experiences. Our expert
-              counselors help you find the perfect university and program.
+              opportunities, and unforgettable cultural experiences. We help
+              Bangladeshi students find the perfect university and program across
+              10 countries — from Australia and Canada to Italy and Malaysia.
             </p>
 
             {/* Benefits */}
@@ -64,6 +78,26 @@ export default function StudyAbroadSection() {
                   </span>
                 </div>
               ))}
+            </div>
+
+            {/* Countries available */}
+            <div className="bg-white rounded-2xl border border-slate-200 p-6 mb-8">
+              <div className="flex items-center gap-2 mb-4">
+                <Globe className="w-5 h-5 text-[#F59E0B]" />
+                <h4 className="font-bold text-[#1F2937] font-[family-name:var(--font-poppins)]">
+                  Countries We Serve
+                </h4>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {countries.map((country) => (
+                  <span
+                    key={country}
+                    className="px-3 py-1.5 rounded-lg bg-[#2F6FA5]/5 text-sm text-[#2F6FA5] font-medium font-[family-name:var(--font-inter)]"
+                  >
+                    {country}
+                  </span>
+                ))}
+              </div>
             </div>
 
             {/* Intake Timeline */}

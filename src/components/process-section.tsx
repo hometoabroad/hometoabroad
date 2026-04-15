@@ -16,25 +16,25 @@ const steps = [
     number: 1,
     icon: MessageSquare,
     title: "Free Consultation",
-    description: "Book your free session with our expert consultants to discuss your goals and aspirations.",
+    description: "Book your free session with our expert consultants to discuss your study, migration, or travel goals.",
   },
   {
     number: 2,
     icon: FileSearch,
     title: "Profile Assessment",
-    description: "We thoroughly evaluate your education, experience, and eligibility to find the best pathway.",
+    description: "We thoroughly evaluate your education, experience, and eligibility to find the best pathway for you.",
   },
   {
     number: 3,
     icon: MapPin,
     title: "Pathway Selection",
-    description: "Choose the right program and destination country based on your profile and career objectives.",
+    description: "Choose the right service and destination — study abroad, skilled migration, work permit, tourist visa, or Hajj & Umrah.",
   },
   {
     number: 4,
     icon: FileText,
     title: "Document Preparation",
-    description: "Our team guides you through all paperwork, ensuring every document meets the requirements.",
+    description: "Our team guides you through all paperwork, ensuring every document meets the specific requirements.",
   },
   {
     number: 5,
@@ -45,8 +45,8 @@ const steps = [
   {
     number: 6,
     icon: PartyPopper,
-    title: "Visa Success!",
-    description: "Welcome to your new life! We continue to support you with pre-departure briefing and post-arrival assistance.",
+    title: "Success & Beyond!",
+    description: "Visa approved! We continue to support you with pre-departure briefing, travel arrangements, and post-arrival assistance.",
   },
 ];
 
@@ -73,7 +73,7 @@ export default function ProcessSection() {
           </h2>
           <p className="text-lg text-[#64748b] max-w-2xl mx-auto font-[family-name:var(--font-inter)]">
             A streamlined, transparent process designed to make your
-            international dreams a reality.
+            international dreams a reality — whatever your goal may be.
           </p>
         </motion.div>
 

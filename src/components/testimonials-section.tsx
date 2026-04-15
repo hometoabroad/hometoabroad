@@ -7,58 +7,58 @@ import { Button } from "@/components/ui/button";
 
 const testimonials = [
   {
-    name: "Priya Sharma",
+    name: "Rafiq Hossain",
     country: "🇨🇦",
     countryName: "Canada",
     service: "Study Abroad",
     rating: 5,
     quote:
-      "Home To Abroad made my dream of studying in Canada a reality. Their team guided me through every step, from university selection to visa processing. I couldn't have done it without them!",
+      "Home To Abroad made my dream of studying in Canada a reality. Their team guided me through every step — from university selection to visa processing. I'm now pursuing my master's at the University of Toronto!",
   },
   {
-    name: "Ahmed Hassan",
+    name: "Fatima Akter",
     country: "🇦🇺",
     countryName: "Australia",
     service: "Skilled Migration",
     rating: 5,
     quote:
-      "The express entry process seemed overwhelming, but Home To Abroad simplified everything. Their transparent approach and constant support gave me the confidence to succeed. I got my PR in just 8 months!",
+      "The skilled migration process seemed overwhelming, but Home To Abroad simplified everything. Their transparent approach and constant support gave me confidence. I got my Australian PR in just 10 months!",
   },
   {
-    name: "Maria Rodriguez",
+    name: "Tanvir Ahmed",
     country: "🇬🇧",
     countryName: "United Kingdom",
     service: "Study Abroad",
     rating: 5,
     quote:
-      "I was rejected twice before coming to Home To Abroad. They reviewed my entire profile, fixed the gaps, and helped me secure admission to a top UK university with a scholarship. Life-changing!",
+      "I was worried about the UK student visa process, but the Home To Abroad team made it seamless. They helped me secure admission to a top UK university with a scholarship. Truly grateful for their support!",
   },
   {
-    name: "Raj Patel",
+    name: "Nusrat Jahan",
     country: "🇺🇸",
     countryName: "United States",
     service: "Study Abroad",
     rating: 5,
     quote:
-      "From IELTS prep to getting my F1 visa approved, the team was phenomenal. Their mentorship program kept me on track and their post-arrival support helped me settle in seamlessly.",
+      "From IELTS prep to getting my F1 visa approved, the team was phenomenal. Their genuine care for students is rare. I'm now studying Computer Science in the US with a full scholarship.",
   },
   {
-    name: "Sophie Chen",
-    country: "🇨🇦",
-    countryName: "Canada",
-    service: "PR & Immigration",
+    name: "Kamal Uddin",
+    country: "🇲🇾",
+    countryName: "Malaysia",
+    service: "Study Abroad",
     rating: 5,
     quote:
-      "My family and I wanted to move to Canada permanently. Home To Abroad handled our entire PR application with expertise. We are now proud Canadian permanent residents. Thank you!",
+      "Malaysia was the perfect affordable option for me. Home To Abroad found me an excellent program at a reasonable cost. Their follow-up and support even after reaching Malaysia was outstanding.",
   },
   {
-    name: "David Okafor",
-    country: "🇬🇧",
-    countryName: "United Kingdom",
-    service: "Skilled Migration",
+    name: "Amina Begum",
+    country: "🇸🇦",
+    countryName: "Saudi Arabia",
+    service: "Hajj & Umrah",
     rating: 5,
     quote:
-      "The personalized mentorship I received was outstanding. My consultant understood my career goals and found the perfect pathway for me. Professional, reliable, and truly caring.",
+      "Performing Hajj was a lifelong dream. Home To Abroad's Hajj package was well-organized, affordable, and spiritually fulfilling. The accommodation near Masjid al-Haram was excellent. Highly recommended!",
   },
 ];
 
@@ -68,8 +68,14 @@ export default function TestimonialsSection() {
   const [current, setCurrent] = useState(0);
   const [direction, setDirection] = useState(0);
 
-  const itemsPerView = typeof window !== "undefined" && window.innerWidth >= 1024 ? 3 : typeof window !== "undefined" && window.innerWidth >= 640 ? 2 : 1;
+  const getItemsPerView = () => {
+    if (typeof window === "undefined") return 1;
+    if (window.innerWidth >= 1024) return 3;
+    if (window.innerWidth >= 640) return 2;
+    return 1;
+  };
 
+  const itemsPerView = getItemsPerView();
   const maxIndex = Math.max(0, testimonials.length - itemsPerView);
 
   const next = useCallback(() => {
@@ -113,8 +119,8 @@ export default function TestimonialsSection() {
             <span className="text-[#2F6FA5]">Our Clients</span>
           </h2>
           <p className="text-lg text-[#64748b] max-w-2xl mx-auto font-[family-name:var(--font-inter)]">
-            Hear from real people who turned their international dreams into
-            reality with our guidance.
+            Hear from real Bangladeshis who turned their international dreams
+            into reality with our guidance.
           </p>
         </motion.div>
 

@@ -18,30 +18,34 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Home To Abroad — Expert Migration & Study Abroad Consultants",
+  title: "Home To Abroad — Study Abroad, Migration, Work Permit & Hajj Umrah Consultants in Dhaka",
   description:
-    "Your trusted partner for study visas, skilled migration, and PR programs. Expert guidance for Canada, UK, Australia, USA. 10,000+ students helped with 95% success rate.",
+    "Your trusted partner for study abroad, skilled migration, work permits, tourist visas, and Hajj & Umrah services from Dhaka, Bangladesh. Expert guidance for Australia, Canada, UK, USA, and more. Start Here, Live Global.",
   keywords: [
-    "study abroad",
-    "migration",
-    "PR",
-    "permanent residency",
+    "study abroad Bangladesh",
+    "migration consultant Dhaka",
+    "skilled migration",
+    "work permit",
+    "tourist visa Bangladesh",
+    "Hajj Umrah packages Bangladesh",
     "Canada immigration",
     "UK study visa",
     "Australia skilled migration",
     "USA visa",
     "IELTS",
-    "visa consultant",
+    "visa consultant Dhaka",
     "Home To Abroad",
+    "permanent residency",
+    "PR application",
   ],
   authors: [{ name: "Home To Abroad" }],
   icons: {
     icon: "/images/logo-main.png",
   },
   openGraph: {
-    title: "Home To Abroad — Your Future Begins Here",
+    title: "Home To Abroad — Start Here, Live Global",
     description:
-      "Expert guidance for study visas, skilled migration, and PR programs. Start your global journey with confidence.",
+      "Expert guidance for study abroad, skilled migration, work permits, tourist visas, and Hajj & Umrah from Dhaka, Bangladesh.",
     type: "website",
   },
 };

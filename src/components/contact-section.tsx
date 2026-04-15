@@ -27,29 +27,33 @@ const contactInfo = [
   {
     icon: Phone,
     title: "Call Us",
-    detail: "+1 (234) 567-890",
+    detail: "01341-934398",
     subDetail: "Mon-Fri 9AM-6PM",
+    link: "tel:+8801341934398",
     color: "#2F6FA5",
   },
   {
     icon: Mail,
     title: "Email Us",
-    detail: "hello@hometoabroad.com",
+    detail: "info@hometoabroadbd.com",
     subDetail: "Response within 24 hours",
+    link: "mailto:info@hometoabroadbd.com",
     color: "#F59E0B",
   },
   {
     icon: MessageCircle,
     title: "WhatsApp",
-    detail: "+1 (234) 567-890",
+    detail: "+880 1341-934398",
     subDetail: "Chat with us instantly",
+    link: "https://wa.me/8801341934398",
     color: "#25D366",
   },
   {
     icon: MapPin,
     title: "Visit Us",
-    detail: "123 Immigration Street",
-    subDetail: "Toronto, ON M5V 3A8",
+    detail: "Nikunja-2, Khilkhet",
+    subDetail: "Dhaka-1229, Bangladesh",
+    link: null,
     color: "#4DA3D9",
   },
 ];
@@ -131,7 +135,7 @@ export default function ContactSection() {
                       </label>
                       <Input
                         required
-                        placeholder="John Doe"
+                        placeholder="Your full name"
                         className="rounded-lg border-slate-200 focus:border-[#2F6FA5] focus:ring-[#2F6FA5]/20"
                       />
                     </div>
@@ -142,7 +146,7 @@ export default function ContactSection() {
                       <Input
                         required
                         type="email"
-                        placeholder="john@example.com"
+                        placeholder="your@email.com"
                         className="rounded-lg border-slate-200 focus:border-[#2F6FA5] focus:ring-[#2F6FA5]/20"
                       />
                     </div>
@@ -156,7 +160,7 @@ export default function ContactSection() {
                       <Input
                         required
                         type="tel"
-                        placeholder="+1 (234) 567-890"
+                        placeholder="01XXX-XXXXXX"
                         className="rounded-lg border-slate-200 focus:border-[#2F6FA5] focus:ring-[#2F6FA5]/20"
                       />
                     </div>
@@ -175,10 +179,18 @@ export default function ContactSection() {
                           <SelectItem value="skilled-migration">
                             Skilled Migration
                           </SelectItem>
-                          <SelectItem value="pr-immigration">
-                            PR & Immigration
+                          <SelectItem value="work-permit">
+                            Work Permit
                           </SelectItem>
-                          <SelectItem value="mentorship">Mentorship Program</SelectItem>
+                          <SelectItem value="tourist-visa">
+                            Tourist Visa
+                          </SelectItem>
+                          <SelectItem value="hajj-umrah">
+                            Hajj & Umrah
+                          </SelectItem>
+                          <SelectItem value="citizenship-pr">
+                            Citizenship/PR
+                          </SelectItem>
                           <SelectItem value="other">Other</SelectItem>
                         </SelectContent>
                       </Select>
@@ -223,10 +235,15 @@ export default function ContactSection() {
           >
             {contactInfo.map((info) => {
               const Icon = info.icon;
+              const Wrapper = info.link ? "a" : "div";
+              const linkProps = info.link
+                ? { href: info.link, target: info.link.startsWith("http") ? "_blank" : undefined, rel: info.link.startsWith("http") ? "noopener noreferrer" : undefined }
+                : {};
               return (
-                <div
+                <Wrapper
                   key={info.title}
-                  className="bg-white rounded-xl border border-slate-200 p-5 hover:shadow-md transition-shadow"
+                  {...(linkProps as React.AnchorHTMLAttributes<HTMLAnchorElement>)}
+                  className="block bg-white rounded-xl border border-slate-200 p-5 hover:shadow-md transition-shadow"
                 >
                   <div className="flex items-start gap-4">
                     <div
@@ -250,13 +267,13 @@ export default function ContactSection() {
                       </div>
                     </div>
                   </div>
-                </div>
+                </Wrapper>
               );
             })}
 
             {/* WhatsApp CTA */}
             <a
-              href="https://wa.me/1234567890"
+              href="https://wa.me/8801341934398"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 w-full bg-[#25D366] hover:bg-[#20BD5A] text-white font-bold rounded-xl py-4 shadow-lg hover:shadow-xl transition-all"
@@ -286,10 +303,10 @@ export default function ContactSection() {
             <div className="text-center">
               <MapPin className="w-10 h-10 mx-auto mb-3 text-[#2F6FA5]/40" />
               <p className="font-semibold text-[#64748b] font-[family-name:var(--font-poppins)]">
-                123 Immigration Street, Toronto, ON M5V 3A8
+                House No: 32, Road No: 15, Nikunja-2, Khilkhet
               </p>
               <p className="text-sm mt-1 font-[family-name:var(--font-inter)]">
-                Visit us for a face-to-face consultation
+                Dhaka-1229, Bangladesh — Visit us for a face-to-face consultation
               </p>
             </div>
           </div>

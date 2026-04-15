@@ -10,26 +10,33 @@ import {
   Youtube,
   ArrowRight,
   Plane,
+  Phone,
+  Mail,
+  MapPin,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 const services = [
-  "Study Abroad",
+  "Study Abroad Programs",
   "Skilled Migration",
-  "PR & Immigration",
-  "Mentorship Program",
-  "IELTS Preparation",
-  "Scholarship Guidance",
+  "Work Permit",
+  "Tourist Visa Support",
+  "Hajj & Umrah",
+  "Citizenship/PR",
 ];
 
 const destinations = [
+  "Australia",
+  "New Zealand",
   "Canada",
   "United Kingdom",
-  "Australia",
   "United States",
-  "New Zealand",
-  "Germany",
+  "Italy",
+  "Austria",
+  "Czech Republic",
+  "Scotland",
+  "Malaysia",
 ];
 
 const socialLinks = [
@@ -107,9 +114,9 @@ export default function Footer() {
               />
             </button>
             <p className="text-sm text-white/60 leading-relaxed mb-6 font-[family-name:var(--font-inter)]">
-              Your trusted partner for international education and migration.
-              We&apos;ve helped 10,000+ students and professionals achieve their
-              global dreams since 2016.
+              Your trusted partner for international education, migration, and
+              travel from Bangladesh. We help you go from home to abroad with
+              confidence.
             </p>
             {/* Social Links */}
             <div className="flex gap-3">
@@ -182,26 +189,26 @@ export default function Footer() {
               Contact Us
             </h4>
             <ul className="space-y-3">
-              <li className="text-sm text-white/60 font-[family-name:var(--font-inter)]">
-                123 Immigration Street
+              <li className="flex items-start gap-2 text-sm text-white/60 font-[family-name:var(--font-inter)]">
+                <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0 text-[#F59E0B]" />
+                House No: 32, Road No: 15, Nikunja-2, Khilkhet, Dhaka-1229
               </li>
-              <li className="text-sm text-white/60 font-[family-name:var(--font-inter)]">
-                Toronto, ON M5V 3A8, Canada
-              </li>
-              <li className="text-sm text-white/60 font-[family-name:var(--font-inter)]">
+              <li className="flex items-center gap-2 text-sm text-white/60 font-[family-name:var(--font-inter)]">
+                <Phone className="w-4 h-4 flex-shrink-0 text-[#F59E0B]" />
                 <a
-                  href="tel:+1234567890"
+                  href="tel:+8801341934398"
                   className="hover:text-[#F59E0B] transition-colors"
                 >
-                  +1 (234) 567-890
+                  01341-934398
                 </a>
               </li>
-              <li className="text-sm text-white/60 font-[family-name:var(--font-inter)]">
+              <li className="flex items-center gap-2 text-sm text-white/60 font-[family-name:var(--font-inter)]">
+                <Mail className="w-4 h-4 flex-shrink-0 text-[#F59E0B]" />
                 <a
-                  href="mailto:hello@hometoabroad.com"
+                  href="mailto:info@hometoabroadbd.com"
                   className="hover:text-[#F59E0B] transition-colors"
                 >
-                  hello@hometoabroad.com
+                  info@hometoabroadbd.com
                 </a>
               </li>
               <li className="pt-2">

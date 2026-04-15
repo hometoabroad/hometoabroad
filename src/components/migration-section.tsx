@@ -9,14 +9,15 @@ import {
   BarChart3,
   Target,
   FileCheck,
+  BadgeCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const countryComparison = [
-  { aspect: "Processing Time", canada: "6-12 months", uk: "3-6 months", australia: "6-9 months", usa: "6-18 months" },
-  { aspect: "Min IELTS Score", canada: "6.5", uk: "6.0-7.0", australia: "6.0", usa: "6.5-7.0" },
-  { aspect: "Work Rights", canada: "Full-time", uk: "20 hrs/week", australia: "20 hrs/week", usa: "On-campus" },
-  { aspect: "PR Pathway", canada: "Express Entry", uk: "ILR (5 yrs)", australia: "Points-based", usa: "EB Visas" },
+  { aspect: "Processing Time", australia: "6-12 months", canada: "6-12 months", uk: "3-6 months", nz: "4-6 months" },
+  { aspect: "Min IELTS Score", australia: "6.0", canada: "6.5", uk: "6.0-7.0", nz: "6.0" },
+  { aspect: "Work Rights", australia: "20 hrs/week", canada: "20 hrs/week", uk: "20 hrs/week", nz: "20 hrs/week" },
+  { aspect: "PR Pathway", australia: "Points-based", canada: "Express Entry", uk: "ILR (5 yrs)", nz: "SMC Points" },
 ];
 
 export default function MigrationSection() {
@@ -88,32 +89,33 @@ export default function MigrationSection() {
           >
             <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#F59E0B] uppercase tracking-wider mb-4 font-[family-name:var(--font-inter)]">
               <Briefcase className="w-4 h-4" />
-              Skilled Migration
+              Skilled Migration &amp; Work Permits
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1F2937] mb-6 font-[family-name:var(--font-poppins)] leading-tight">
               Skilled Migration —{" "}
               <span className="text-[#2F6FA5]">Your Path to a Better Life</span>
             </h2>
             <p className="text-[#64748b] mb-8 leading-relaxed font-[family-name:var(--font-inter)]">
-              Skilled migration programs offer a direct pathway to permanent
-              residency in some of the world&apos;s most desirable countries. Our
-              licensed consultants assess your eligibility and guide you through
-              the entire process.
+              Skilled migration and work permit programs offer a direct pathway to
+              permanent residency and career growth in some of the world&apos;s most
+              desirable countries. Our experienced consultants assess your
+              eligibility and guide you through the entire process.
             </p>
 
-            {/* PR Pathways */}
+            {/* Migration & Work Permit Services */}
             <div className="space-y-3 mb-8">
               <h3 className="text-lg font-bold text-[#1F2937] font-[family-name:var(--font-poppins)]">
-                PR Pathways We Specialize In
+                Services We Offer
               </h3>
               {[
-                "Canada Express Entry & Provincial Nominee Programs (PNP)",
-                "Australia Skilled Migration (189, 190, 491 visas)",
-                "UK Skilled Worker Visa & Global Talent Visa",
-                "USA EB-1, EB-2, EB-3 Employment-Based Green Cards",
+                "Skilled Migration Pathways (Australia, Canada, NZ, UK)",
+                "Work Permit Applications & Employer Sponsorship",
+                "Post-Study Work Rights & Job Search Assistance",
+                "Permanent Residency & Citizenship Applications",
+                "Comprehensive Documentation & Skills Assessment",
               ].map((item) => (
                 <div key={item} className="flex items-start gap-3">
-                  <FileCheck className="w-5 h-5 text-[#2F6FA5] flex-shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-5 h-5 text-[#2F6FA5] flex-shrink-0 mt-0.5" />
                   <span className="text-[#475569] text-sm font-[family-name:var(--font-inter)]">
                     {item}
                   </span>
@@ -136,16 +138,16 @@ export default function MigrationSection() {
                         Aspect
                       </th>
                       <th className="text-center p-3 font-semibold text-[#1F2937] font-[family-name:var(--font-inter)]">
+                        🇦🇺 Australia
+                      </th>
+                      <th className="text-center p-3 font-semibold text-[#1F2937] font-[family-name:var(--font-inter)]">
                         🇨🇦 Canada
                       </th>
                       <th className="text-center p-3 font-semibold text-[#1F2937] font-[family-name:var(--font-inter)]">
                         🇬🇧 UK
                       </th>
                       <th className="text-center p-3 font-semibold text-[#1F2937] font-[family-name:var(--font-inter)]">
-                        🇦🇺 Australia
-                      </th>
-                      <th className="text-center p-3 font-semibold text-[#1F2937] font-[family-name:var(--font-inter)]">
-                        🇺🇸 USA
+                        🇳🇿 NZ
                       </th>
                     </tr>
                   </thead>
@@ -156,16 +158,16 @@ export default function MigrationSection() {
                           {row.aspect}
                         </td>
                         <td className="p-3 text-center text-[#1F2937] font-[family-name:var(--font-inter)]">
+                          {row.australia}
+                        </td>
+                        <td className="p-3 text-center text-[#1F2937] font-[family-name:var(--font-inter)]">
                           {row.canada}
                         </td>
                         <td className="p-3 text-center text-[#1F2937] font-[family-name:var(--font-inter)]">
                           {row.uk}
                         </td>
                         <td className="p-3 text-center text-[#1F2937] font-[family-name:var(--font-inter)]">
-                          {row.australia}
-                        </td>
-                        <td className="p-3 text-center text-[#1F2937] font-[family-name:var(--font-inter)]">
-                          {row.usa}
+                          {row.nz}
                         </td>
                       </tr>
                     ))}

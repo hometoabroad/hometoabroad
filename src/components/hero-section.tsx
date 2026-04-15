@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ChevronDown, Shield, Award, Users } from "lucide-react";
+import { ChevronDown, Shield, Award, Users, Globe } from "lucide-react";
 
 export default function HeroSection() {
   const handleScrollTo = (href: string) => {
@@ -72,7 +72,7 @@ export default function HeroSection() {
           >
             <span className="w-2 h-2 rounded-full bg-[#F59E0B] animate-pulse" />
             <span className="text-white/90 text-sm font-medium font-[family-name:var(--font-inter)]">
-              Trusted by 10,000+ Students Worldwide
+              Trusted by Thousands Across Bangladesh & Beyond
             </span>
           </motion.div>
 
@@ -83,12 +83,8 @@ export default function HeroSection() {
             transition={{ duration: 0.8, delay: 0.1 }}
             className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-white leading-tight mb-6 font-[family-name:var(--font-poppins)]"
           >
-            Your Future Begins Here —
-            <br />
-            <span className="text-[#F59E0B]">
-              We Take You From Home
-            </span>{" "}
-            To Abroad
+            Start Here,{" "}
+            <span className="text-[#F59E0B]">Live Global</span>
           </motion.h1>
 
           {/* Subheadline */}
@@ -98,8 +94,9 @@ export default function HeroSection() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="text-lg sm:text-xl text-white/80 max-w-3xl mx-auto mb-10 font-[family-name:var(--font-inter)]"
           >
-            Expert guidance for study visas, skilled migration, and PR programs.
-            Start your global journey with confidence.
+            Your trusted partner for study abroad, skilled migration, work permits,
+            tourist visas, and Hajj &amp; Umrah services. Let us take you from
+            home to abroad.
           </motion.p>
 
           {/* CTA Buttons */}
@@ -122,7 +119,7 @@ export default function HeroSection() {
               variant="outline"
               className="border-2 border-white/40 text-white hover:bg-white/10 hover:border-white/60 rounded-xl px-8 py-4 text-base font-semibold transition-all backdrop-blur-sm"
             >
-              Explore Programs
+              Explore Services
             </Button>
           </motion.div>
 
@@ -144,6 +141,13 @@ export default function HeroSection() {
               <Award className="w-5 h-5 text-[#F59E0B]" />
               <span className="text-sm sm:text-base font-medium font-[family-name:var(--font-inter)]">
                 95% Visa Success Rate
+              </span>
+            </div>
+            <div className="hidden sm:block w-px h-6 bg-white/30" />
+            <div className="flex items-center gap-2 text-white/80">
+              <Globe className="w-5 h-5 text-[#F59E0B]" />
+              <span className="text-sm sm:text-base font-medium font-[family-name:var(--font-inter)]">
+                10+ Countries
               </span>
             </div>
             <div className="hidden sm:block w-px h-6 bg-white/30" />

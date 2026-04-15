@@ -3,50 +3,51 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import {
-  Users,
+  Globe,
   ShieldCheck,
   TrendingUp,
   Award,
   HeadphonesIcon,
   Heart,
+  Layers,
 } from "lucide-react";
 
 const features = [
   {
-    icon: Users,
-    title: "Personalized Mentorship",
+    icon: Globe,
+    title: "Global Reach",
     description:
-      "1-on-1 guidance tailored to your unique goals, profile, and aspirations from experienced mentors.",
+      "Access top universities, immigration programs, and travel services across 10+ countries on 4 continents.",
+  },
+  {
+    icon: Heart,
+    title: "Personalized Solutions",
+    description:
+      "Tailored advice for your unique goals — whether it's studying abroad, skilled migration, work permits, or Hajj & Umrah.",
+  },
+  {
+    icon: Award,
+    title: "Proven Expertise",
+    description:
+      "Successful applications backed by years of experience, deep industry knowledge, and a 95% visa success rate.",
   },
   {
     icon: ShieldCheck,
-    title: "Transparent Process",
+    title: "Transparency & Integrity",
     description:
       "No hidden fees, no surprises. Clear timelines, honest assessments, and upfront pricing at every step.",
   },
   {
-    icon: TrendingUp,
-    title: "95% Success Rate",
+    icon: Layers,
+    title: "One-Stop Destination",
     description:
-      "Our proven track record of 95% visa approval rate gives you confidence in your application.",
-  },
-  {
-    icon: Award,
-    title: "Licensed Consultants",
-    description:
-      "Certified immigration professionals with in-depth knowledge of visa regulations across 15+ countries.",
+      "Education, visas, migration, work permits, tourist visas, and Hajj & Umrah — all under one trusted brand.",
   },
   {
     icon: HeadphonesIcon,
-    title: "End-to-End Support",
+    title: "Comprehensive Support",
     description:
-      "From your first consultation call to landing abroad, we are with you at every single step.",
-  },
-  {
-    icon: Heart,
-    title: "Post-Arrival Assistance",
-    description:
-      "Settling-in support in your new country including accommodation, banking, and community connections.",
+      "From your first consultation call to settling abroad, we are with you at every single step of the journey.",
   },
 ];
 

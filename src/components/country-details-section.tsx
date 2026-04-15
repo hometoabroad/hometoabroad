@@ -25,6 +25,76 @@ interface CountryData {
 }
 
 const countries: Record<string, CountryData> = {
+  australia: {
+    flag: "🇦🇺",
+    name: "Australia",
+    benefits: [
+      "Points-based immigration system is transparent and fair",
+      "Post-Study Work visa (2-4 years)",
+      "High quality of life and excellent healthcare",
+      "Work while studying (20 hrs/week)",
+      "Strong job market in IT, healthcare, engineering",
+    ],
+    visaTypes: [
+      "Student Visa (Subclass 500)",
+      "Temporary Graduate Visa (Subclass 485)",
+      "Skilled Independent Visa (Subclass 189)",
+      "Skilled Nominated Visa (Subclass 190)",
+      "Employer Sponsored Visa (Subclass 482)",
+    ],
+    requirements: [
+      { label: "IELTS Score", value: "6.0 overall (min 5.5 each)" },
+      { label: "Education", value: "Diploma or Bachelor's degree" },
+      { label: "Work Experience", value: "Varies (points-based)" },
+      { label: "Proof of Funds", value: "AUD $24,505/year" },
+    ],
+    costs: [
+      { label: "Tuition (per year)", value: "AUD $20,000-$45,000" },
+      { label: "Living Costs (per year)", value: "AUD $21,000-$27,000" },
+      { label: "Visa Application Fee", value: "AUD $650-$4,045" },
+    ],
+    processingTime: "4-6 weeks (study), 6-12 months (skilled)",
+    tips: [
+      "Research SOL (Skilled Occupation List) for your field",
+      "Consider regional study for additional PR points",
+      "Get a skills assessment before applying for skilled visas",
+    ],
+  },
+  "new-zealand": {
+    flag: "🇳🇿",
+    name: "New Zealand",
+    benefits: [
+      "Safe, peaceful, and welcoming environment",
+      "Post-study work visa (1-3 years)",
+      "Straightforward skilled migrant pathway",
+      "English-speaking country with quality education",
+      "Beautiful natural landscapes and lifestyle",
+    ],
+    visaTypes: [
+      "Student Visa",
+      "Post-Study Work Visa",
+      "Skilled Migrant Category",
+      "Work to Residence Visa",
+      "Essential Skills Work Visa",
+    ],
+    requirements: [
+      { label: "IELTS Score", value: "6.0 overall (min 5.5 each)" },
+      { label: "Education", value: "Bachelor's degree or higher" },
+      { label: "Work Experience", value: "Points-based system" },
+      { label: "Proof of Funds", value: "NZD $15,000-$20,000/year" },
+    ],
+    costs: [
+      { label: "Tuition (per year)", value: "NZD $22,000-$35,000" },
+      { label: "Living Costs (per year)", value: "NZD $15,000-$20,000" },
+      { label: "Visa Application Fee", value: "NZD $375-$4,290" },
+    ],
+    processingTime: "4-6 weeks (study), 4-6 months (skilled)",
+    tips: [
+      "New Zealand values skilled workers in IT, engineering, and healthcare",
+      "Regional study can give bonus points for residency",
+      "Prepare a strong Expression of Interest (EOI)",
+    ],
+  },
   canada: {
     flag: "🇨🇦",
     name: "Canada",
@@ -95,41 +165,6 @@ const countries: Record<string, CountryData> = {
       "Use the Graduate Route to gain UK work experience",
     ],
   },
-  australia: {
-    flag: "🇦🇺",
-    name: "Australia",
-    benefits: [
-      "Points-based immigration system is transparent and fair",
-      "Post-Study Work visa (2-4 years)",
-      "High quality of life and excellent healthcare",
-      "Work while studying (20 hrs/week)",
-      "Strong job market in IT, healthcare, engineering",
-    ],
-    visaTypes: [
-      "Student Visa (Subclass 500)",
-      "Temporary Graduate Visa (Subclass 485)",
-      "Skilled Independent Visa (Subclass 189)",
-      "Skilled Nominated Visa (Subclass 190)",
-      "Employer Sponsored Visa (Subclass 482)",
-    ],
-    requirements: [
-      { label: "IELTS Score", value: "6.0 overall (min 5.5 each)" },
-      { label: "Education", value: "Diploma or Bachelor's degree" },
-      { label: "Work Experience", value: "Varies (points-based)" },
-      { label: "Proof of Funds", value: "AUD $24,505/year" },
-    ],
-    costs: [
-      { label: "Tuition (per year)", value: "AUD $20,000-$45,000" },
-      { label: "Living Costs (per year)", value: "AUD $21,000-$27,000" },
-      { label: "Visa Application Fee", value: "AUD $650-$4,045" },
-    ],
-    processingTime: "4-6 weeks (study), 6-12 months (skilled)",
-    tips: [
-      "Research SOL (Skilled Occupation List) for your field",
-      "Consider regional study for additional PR points",
-      "Get a skills assessment before applying for skilled visas",
-    ],
-  },
   usa: {
     flag: "🇺🇸",
     name: "United States",
@@ -163,6 +198,41 @@ const countries: Record<string, CountryData> = {
       "Build a strong profile for SEVP-certified schools",
       "Network early — internships boost your H-1B chances",
       "Consider STEM OPT for 3-year work authorization",
+    ],
+  },
+  malaysia: {
+    flag: "🇲🇾",
+    name: "Malaysia",
+    benefits: [
+      "Affordable tuition fees and living costs",
+      "English-speaking academic environment",
+      "Fast-growing economy with job opportunities",
+      "Culturally diverse and safe for students",
+      "Easy travel within Southeast Asia",
+    ],
+    visaTypes: [
+      "Student Pass",
+      "Employment Pass (EP)",
+      "Malaysia My Second Home (MM2H)",
+      "Professional Visit Pass",
+      "Tourist Visa",
+    ],
+    requirements: [
+      { label: "IELTS Score", value: "5.0-6.0 (program dependent)" },
+      { label: "Education", value: "SSC/HSC or equivalent" },
+      { label: "Work Experience", value: "Varies by visa type" },
+      { label: "Proof of Funds", value: "MYR 10,000-$15,000/year" },
+    ],
+    costs: [
+      { label: "Tuition (per year)", value: "MYR 15,000-$50,000" },
+      { label: "Living Costs (per year)", value: "MYR 12,000-$18,000" },
+      { label: "Visa Application Fee", value: "MYR 300-$1,500" },
+    ],
+    processingTime: "2-4 weeks (student), 4-8 weeks (work)",
+    tips: [
+      "Malaysia is ideal for students seeking affordable quality education",
+      "Many programs offer UK/Australian dual degrees",
+      "KL and Penang are the top student cities",
     ],
   },
 };
@@ -329,7 +399,7 @@ export default function CountryDetailsSection() {
           </h2>
           <p className="text-lg text-[#64748b] max-w-2xl mx-auto font-[family-name:var(--font-inter)]">
             Comprehensive information about visas, costs, requirements, and tips
-            for each destination country.
+            for our top destination countries.
           </p>
         </motion.div>
 
@@ -339,7 +409,7 @@ export default function CountryDetailsSection() {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          <Tabs defaultValue="canada" className="w-full">
+          <Tabs defaultValue="australia" className="w-full">
             <TabsList className="flex flex-wrap justify-center gap-2 bg-[#F8FAFC] p-2 rounded-xl h-auto mb-8">
               {Object.entries(countries).map(([key, data]) => (
                 <TabsTrigger

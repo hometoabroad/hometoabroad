@@ -1,22 +1,28 @@
 ---
-Task ID: 1
-Agent: Main Agent
-Task: Build complete premium website for "Home To Abroad" migration & study abroad agency
+Task ID: 2
+Agent: Main Agent + Full-Stack Developer Subagent
+Task: Complete website overhaul with real business info, splash screen, lead capture, competitor research
 
 Work Log:
-- Analyzed user requirements for a multi-section, conversion-focused website
-- Generated 6 brand images (logo, hero, study-abroad, migration, mentorship, countries-hero)
-- Initialized fullstack development environment
-- Set up brand theme: colors (#2F6FA5, #F59E0B, #4DA3D9, #F8FAFC, #1F2937), fonts (Poppins + Inter)
-- Built 16 React components covering all website sections
-- Implemented Framer Motion animations (fade-in, stagger, counter, floating)
-- Created responsive design with mobile-first approach
-- Added conversion elements: CTAs, lead capture forms, WhatsApp integration, testimonials
-- Passed ESLint with zero errors
+- Researched BD competitors: IDP Bangladesh, PFEC Global, AHZ Associates, Global Reach, NWC Education, Sangen Edu, AECC, MACES
+- Identified differentiators: Hajj & Umrah (unique), Tourist Visa, European countries (Italy, Austria, Czech, Scotland)
+- Built animated splash screen with logo scale-in, brand name fade-in, tagline, progress bar, particles
+- Built lead capture modal with staggered form fields, service/country dropdowns, skip option
+- Updated page.tsx with AnimatePresence for splash → lead capture → main site flow
+- Rewrote services section with 5 real services (Study Abroad, Skilled Migration, Work Permit, Tourist Visa, Hajj & Umrah)
+- Updated countries to 10 destinations (added NZ, Italy, Austria, Czech Republic, Scotland, Malaysia)
+- Built Tourist Visa section and Hajj & Umrah section (Islamic-inspired green/gold design)
+- Built Meet Our Founder section (Shahriar Mahmud)
+- Updated all contact info (Dhaka address, real emails, real phone numbers, WhatsApp)
+- Updated testimonials with BD-context names and stories
+- Updated FAQs with all 5 services covered
+- Updated Why Choose section with 5 real USPs
+- Updated footer with all real business info
+- ESLint: Zero errors, dev server compiling successfully
 
 Stage Summary:
-- Complete premium website built as single-page app with smooth scroll navigation
-- All sections: Hero, Trust, Services, Countries, Process, Study Abroad, Migration, Mentorship, Country Details, Why Choose Us, Testimonials, FAQ, CTA Banner, Contact, Footer
-- Files created: 19 files (1 layout, 1 CSS, 1 page, 16 components)
-- Images: 6 AI-generated brand images
-- Dev server running successfully on port 3000
+- 21 components total (4,641 lines of code)
+- 3 new components: splash-screen, lead-capture-section, founder-section, tourist-visa-section, hajj-umrah-section
+- All real business information integrated
+- Splash screen shows once per session, lead capture after splash
+- Session storage prevents repeated display

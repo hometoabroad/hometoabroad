@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Phone, Plane } from "lucide-react";
+import { motion } from "framer-motion";
+import { Phone, Plane } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -10,13 +10,14 @@ import {
   SheetTrigger,
   SheetTitle,
 } from "@/components/ui/sheet";
+import { Menu, X } from "lucide-react";
 
 const navLinks = [
   { label: "Home", href: "#home" },
-  { label: "Study Abroad", href: "#study-abroad" },
-  { label: "Migration", href: "#migration" },
-  { label: "Mentorship", href: "#mentorship" },
+  { label: "Services", href: "#services" },
   { label: "Countries", href: "#countries" },
+  { label: "About Us", href: "#why-choose" },
+  { label: "Founder", href: "#founder" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -95,13 +96,13 @@ export default function Navbar() {
           {/* Desktop CTA */}
           <div className="hidden lg:flex items-center gap-3">
             <a
-              href="tel:+1234567890"
+              href="tel:+8801341934398"
               className={`flex items-center gap-2 text-sm font-medium transition-colors ${
                 scrolled ? "text-[#2F6FA5]" : "text-white"
               }`}
             >
               <Phone className="w-4 h-4" />
-              <span>+1 (234) 567-890</span>
+              <span>01341-934398</span>
             </a>
             <Button
               onClick={() => handleNavClick("#contact")}
@@ -167,11 +168,11 @@ export default function Navbar() {
                 {/* Mobile CTA */}
                 <div className="p-4 border-t space-y-3">
                   <a
-                    href="tel:+1234567890"
+                    href="tel:+8801341934398"
                     className="flex items-center gap-2 text-sm text-[#2F6FA5] font-medium px-2"
                   >
                     <Phone className="w-4 h-4" />
-                    +1 (234) 567-890
+                    01341-934398
                   </a>
                   <Button
                     onClick={() => handleNavClick("#contact")}

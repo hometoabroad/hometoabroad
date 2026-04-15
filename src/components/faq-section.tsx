@@ -18,7 +18,7 @@ const faqs = [
   {
     question: "How long does the visa processing take?",
     answer:
-      "Processing times vary by country and visa type. Study visas typically take 4-12 weeks, while skilled migration and PR applications can take 6-18 months. During your consultation, we provide a realistic timeline based on your specific case and help you plan accordingly.",
+      "Processing times vary by country and visa type. Study visas typically take 4-12 weeks, while skilled migration and PR applications can take 6-18 months. Tourist visas are usually processed within 2-4 weeks. During your consultation, we provide a realistic timeline based on your specific case.",
   },
   {
     question: "Do you guarantee visa approval?",
@@ -28,17 +28,27 @@ const faqs = [
   {
     question: "What countries do you serve?",
     answer:
-      "We currently specialize in four major destinations: Canada, United Kingdom, Australia, and United States. Our licensed consultants have deep expertise in each country's immigration system, education requirements, and cultural nuances.",
+      "We serve 10 major destinations: Australia, New Zealand, Canada, United Kingdom, United States, Italy, Austria, Czech Republic, Scotland, and Malaysia. Our experienced consultants have deep expertise in each country's immigration system, education requirements, and travel visa processes.",
+  },
+  {
+    question: "What services do you offer?",
+    answer:
+      "We offer five core services: Study Abroad Programs (university selection, application support, visa processing), Skilled Migration (PR pathways, citizenship support), Work Permits (employer sponsorship, post-study work rights), Tourist Visa Support (tourist, family visit, business visas), and Hajj & Umrah (complete packages including visa, travel, and accommodation).",
   },
   {
     question: "What are the English language requirements?",
     answer:
-      "Most programs require an IELTS score of 6.0-7.0 or equivalent (TOEFL, PTE). The exact requirement depends on your chosen country and program. We offer IELTS preparation guidance and can recommend preparation courses if you need to improve your score.",
+      "Most programs require an IELTS score of 6.0-7.0 or equivalent (TOEFL, PTE). The exact requirement depends on your chosen country and program. For European countries like Italy, Austria, and Czech Republic, some programs are available in English with lower IELTS requirements.",
   },
   {
     question: "Can you help me find scholarships?",
     answer:
-      "Absolutely! We have a dedicated scholarship discovery service. Our team identifies scholarships you're eligible for and guides you through the application process. Many of our clients have secured partial or full scholarships to top universities.",
+      "Absolutely! We have a dedicated scholarship discovery service. Our team identifies scholarships you're eligible for and guides you through the application process. Many of our clients have secured partial or full scholarships to top universities in Canada, UK, Australia, and other countries.",
+  },
+  {
+    question: "Do you provide Hajj and Umrah services?",
+    answer:
+      "Yes! Home To Abroad offers complete Hajj and Umrah packages including visa processing, travel arrangements, accommodation booking in Makkah and Madinah, and experienced guides. Our packages are government-approved and available for both group and individual pilgrims.",
   },
   {
     question: "Do you provide post-arrival support?",
@@ -53,12 +63,12 @@ const faqs = [
   {
     question: "How do I book a free consultation?",
     answer:
-      "You can book a free consultation by filling out the contact form on this page, calling us at +1 (234) 567-890, or messaging us on WhatsApp. We typically schedule consultations within 24-48 hours of your request.",
+      "You can book a free consultation by filling out the contact form on this page, calling us at 01341-934398, or messaging us on WhatsApp at +880 1341-934398. You can also visit our office at House No: 32, Road No: 15, Nikunja-2, Khilkhet, Dhaka-1229. We typically schedule consultations within 24-48 hours.",
   },
   {
-    question: "Do you help with dependent visas?",
+    question: "Do you help with work permits and employer sponsorship?",
     answer:
-      "Yes, we assist with spouse visas, dependent children visas, and family sponsorship programs. Many of our clients have successfully brought their families abroad. We'll assess your eligibility and guide you through the dependent visa application process.",
+      "Yes, we assist with work permit applications for multiple countries, including employer-sponsored work visas. Our team helps you understand the requirements, prepares your application, and can also provide job search assistance in certain destinations.",
   },
 ];
 
