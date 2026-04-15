@@ -20,7 +20,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Home To Abroad — Study Abroad, Migration, Work Permit & Hajj Umrah Consultants in Dhaka",
   description:
-    "Your trusted partner for study abroad, skilled migration, work permits, tourist visas, and Hajj & Umrah services from Dhaka, Bangladesh. Expert guidance for Australia, Canada, UK, USA, and more. Start Here, Live Global.",
+    "Your trusted partner for study abroad, skilled migration, work permits, tourist visas, and Hajj & Umrah services from Dhaka, Bangladesh. Expert guidance for Australia, New Zealand, Malaysia, Italy, Austria, Czech Republic, Malta, and Hungary. Start Here, Live Global.",
   keywords: [
     "study abroad Bangladesh",
     "migration consultant Dhaka",
@@ -28,10 +28,14 @@ export const metadata: Metadata = {
     "work permit",
     "tourist visa Bangladesh",
     "Hajj Umrah packages Bangladesh",
-    "Canada immigration",
-    "UK study visa",
-    "Australia skilled migration",
-    "USA visa",
+    "Australia study visa",
+    "New Zealand migration",
+    "Malaysia education",
+    "Italy study abroad",
+    "Austria work permit",
+    "Czech Republic visa",
+    "Malta education",
+    "Hungary work permit",
     "IELTS",
     "visa consultant Dhaka",
     "Home To Abroad",

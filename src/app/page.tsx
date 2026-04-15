@@ -4,24 +4,56 @@ import { useState, useCallback } from "react";
 import { AnimatePresence } from "framer-motion";
 import SplashScreen from "@/components/splash-screen";
 import LeadCapture from "@/components/lead-capture-section";
+import { RouterProvider, useRouter, type Page } from "@/lib/router";
 import Navbar from "@/components/navbar";
-import HeroSection from "@/components/hero-section";
-import TrustSection from "@/components/trust-section";
-import ServicesSection from "@/components/services-section";
-import CountriesSection from "@/components/countries-section";
-import ProcessSection from "@/components/process-section";
-import StudyAbroadSection from "@/components/study-abroad-section";
-import MigrationSection from "@/components/migration-section";
-import TouristVisaSection from "@/components/tourist-visa-section";
-import HajjUmrahSection from "@/components/hajj-umrah-section";
-import CountryDetailsSection from "@/components/country-details-section";
-import FounderSection from "@/components/founder-section";
-import WhyChooseSection from "@/components/why-choose-section";
-import TestimonialsSection from "@/components/testimonials-section";
-import FAQSection from "@/components/faq-section";
-import CTABanner from "@/components/cta-banner";
-import ContactSection from "@/components/contact-section";
+import HomePage from "@/components/pages/home-page";
+import StudyAbroadPage from "@/components/pages/study-abroad-page";
+import SkilledMigrationPage from "@/components/pages/skilled-migration-page";
+import WorkPermitPage from "@/components/pages/work-permit-page";
+import TouristVisaPage from "@/components/pages/tourist-visa-page";
+import HajjUmrahPage from "@/components/pages/hajj-umrah-page";
+import AboutPage from "@/components/pages/about-page";
+import ContactPage from "@/components/pages/contact-page";
+import CountryPage from "@/components/pages/country-page";
 import Footer from "@/components/footer";
+import React from "react";
+
+function AppContent() {
+  const { currentPage } = useRouter();
+
+  const pages: Record<string, React.ReactNode> = {
+    home: <HomePage />,
+    "study-abroad": <StudyAbroadPage />,
+    "skilled-migration": <SkilledMigrationPage />,
+    "work-permit": <WorkPermitPage />,
+    "tourist-visa": <TouristVisaPage />,
+    "hajj-umrah": <HajjUmrahPage />,
+    about: <AboutPage />,
+    contact: <ContactPage />,
+    "country-malta": <CountryPage country="malta" />,
+    "country-new-zealand": <CountryPage country="new-zealand" />,
+    "country-hungary": <CountryPage country="hungary" />,
+    "country-australia": <CountryPage country="australia" />,
+    "country-italy": <CountryPage country="italy" />,
+    "country-austria": <CountryPage country="austria" />,
+    "country-czech-republic": <CountryPage country="czech-republic" />,
+    "country-malaysia": <CountryPage country="malaysia" />,
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col bg-white">
+      <Navbar />
+      <main className="flex-1">
+        <AnimatePresence mode="wait">
+          <div key={currentPage}>
+            {pages[currentPage] || <HomePage />}
+          </div>
+        </AnimatePresence>
+      </main>
+      <Footer />
+    </div>
+  );
+}
 
 function getSessionFlags(): { splashSeen: boolean; leadCaptured: boolean } {
   if (typeof window === "undefined") return { splashSeen: false, leadCaptured: false };
@@ -60,28 +92,9 @@ export default function Home() {
       <AnimatePresence>
         {showLeadCapture && <LeadCapture onClose={handleLeadCaptureClose} />}
       </AnimatePresence>
-      <div className="min-h-screen flex flex-col bg-white">
-        <Navbar />
-        <main className="flex-1">
-          <HeroSection />
-          <TrustSection />
-          <ServicesSection />
-          <CountriesSection />
-          <ProcessSection />
-          <StudyAbroadSection />
-          <MigrationSection />
-          <TouristVisaSection />
-          <HajjUmrahSection />
-          <CountryDetailsSection />
-          <FounderSection />
-          <WhyChooseSection />
-          <TestimonialsSection />
-          <FAQSection />
-          <CTABanner />
-          <ContactSection />
-        </main>
-        <Footer />
-      </div>
+      <RouterProvider>
+        <AppContent />
+      </RouterProvider>
     </>
   );
 }
