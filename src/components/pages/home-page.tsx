@@ -1,8 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useRouter } from "@/lib/router";
-import { ArrowRight, Plane, GraduationCap, Globe, Users, Briefcase, Compass, ArrowLeft } from "lucide-react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { ArrowRight, Plane, GraduationCap, Globe, Users, Briefcase, Compass } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { countryList } from "@/lib/country-data";
 import TrustSection from "@/components/trust-section";
@@ -16,35 +17,35 @@ const services = [
     icon: GraduationCap,
     title: "Study Abroad",
     description: "World-class education across 8 countries with full application and visa support.",
-    page: "study-abroad" as const,
+    href: "/study-abroad",
     color: "#2F6FA5",
   },
   {
     icon: Briefcase,
     title: "Skilled Migration",
     description: "PR pathways and skilled migration for Australia, New Zealand, and more.",
-    page: "skilled-migration" as const,
+    href: "/skilled-migration",
     color: "#F59E0B",
   },
   {
     icon: Globe,
     title: "Work Permit",
     description: "Employer-sponsored and post-study work rights for your career abroad.",
-    page: "work-permit" as const,
+    href: "/work-permit",
     color: "#00A86B",
   },
   {
     icon: Compass,
     title: "Tourist Visa",
     description: "Hassle-free tourist, family visit, and business visa assistance.",
-    page: "tourist-visa" as const,
+    href: "/tourist-visa",
     color: "#4DA3D9",
   },
   {
     icon: Users,
     title: "Hajj & Umrah",
     description: "Complete packages including visa, travel, accommodation, and guidance.",
-    page: "hajj-umrah" as const,
+    href: "/hajj-umrah",
     color: "#16A34A",
   },
 ];
@@ -57,11 +58,11 @@ const whyChooseReasons = [
 ];
 
 export default function HomePage() {
-  const { navigate } = useRouter();
+  const router = useRouter();
 
   return (
     <div>
-      {/* Hero Section - Inline */}
+      {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <img src="/images/hero-bg.png" alt="Hero background" className="w-full h-full object-cover" />
@@ -87,9 +88,11 @@ export default function HomePage() {
             Your trusted partner for study abroad, skilled migration, work permits, tourist visas, and Hajj &amp; Umrah services. Let us take you from home to abroad.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.3 }} className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-            <Button onClick={() => navigate("contact")} size="lg" className="bg-[#F59E0B] hover:bg-[#D97706] text-white font-bold rounded-xl px-8 py-4 text-base shadow-lg hover:shadow-xl transition-all animate-pulse-glow">
-              Book Free Consultation
-            </Button>
+            <Link href="/contact">
+              <Button size="lg" className="bg-[#F59E0B] hover:bg-[#D97706] text-white font-bold rounded-xl px-8 py-4 text-base shadow-lg hover:shadow-xl transition-all animate-pulse-glow">
+                Book Free Consultation
+              </Button>
+            </Link>
             <Button onClick={() => document.getElementById("services-overview")?.scrollIntoView({ behavior: "smooth" })} size="lg" variant="outline" className="border-2 border-white/40 text-white hover:bg-white/10 hover:border-white/60 rounded-xl px-8 py-4 text-base font-semibold transition-all backdrop-blur-sm">
               Explore Services
             </Button>
@@ -123,24 +126,24 @@ export default function HomePage() {
             {services.map((service, index) => {
               const Icon = service.icon;
               return (
-                <motion.div
-                  key={service.title}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="group bg-white rounded-2xl p-6 lg:p-8 border border-slate-100 hover:shadow-xl hover:border-[#2F6FA5]/20 transition-all duration-300 cursor-pointer"
-                  onClick={() => navigate(service.page)}
-                >
-                  <div className="w-14 h-14 rounded-2xl bg-[#2F6FA5]/10 flex items-center justify-center mb-5 group-hover:bg-[#2F6FA5] group-hover:scale-110 transition-all duration-300">
-                    <Icon className="w-7 h-7 text-[#2F6FA5] group-hover:text-white transition-colors" />
-                  </div>
-                  <h3 className="text-lg font-bold text-[#1F2937] mb-2 font-[family-name:var(--font-poppins)]">{service.title}</h3>
-                  <p className="text-sm text-[#64748b] leading-relaxed mb-4 font-[family-name:var(--font-inter)]">{service.description}</p>
-                  <span className="inline-flex items-center text-sm font-semibold text-[#2F6FA5] hover:gap-2 transition-all font-[family-name:var(--font-inter)]">
-                    Learn More <ArrowRight className="w-4 h-4 ml-1" />
-                  </span>
-                </motion.div>
+                <Link key={service.title} href={service.href}>
+                  <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                    className="group bg-white rounded-2xl p-6 lg:p-8 border border-slate-100 hover:shadow-xl hover:border-[#2F6FA5]/20 transition-all duration-300 cursor-pointer h-full"
+                  >
+                    <div className="w-14 h-14 rounded-2xl bg-[#2F6FA5]/10 flex items-center justify-center mb-5 group-hover:bg-[#2F6FA5] group-hover:scale-110 transition-all duration-300">
+                      <Icon className="w-7 h-7 text-[#2F6FA5] group-hover:text-white transition-colors" />
+                    </div>
+                    <h3 className="text-lg font-bold text-[#1F2937] mb-2 font-[family-name:var(--font-poppins)]">{service.title}</h3>
+                    <p className="text-sm text-[#64748b] leading-relaxed mb-4 font-[family-name:var(--font-inter)]">{service.description}</p>
+                    <span className="inline-flex items-center text-sm font-semibold text-[#2F6FA5] hover:gap-2 transition-all font-[family-name:var(--font-inter)]">
+                      Learn More <ArrowRight className="w-4 h-4 ml-1" />
+                    </span>
+                  </motion.div>
+                </Link>
               );
             })}
           </div>
@@ -161,19 +164,19 @@ export default function HomePage() {
           </motion.div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
             {countryList.map((country, index) => (
-              <motion.button
-                key={country.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.05 }}
-                onClick={() => navigate(`country-${country.id}` as any)}
-                className="group bg-white rounded-xl border border-slate-200 p-4 sm:p-6 hover:shadow-lg hover:border-[#2F6FA5]/30 transition-all duration-300 text-left w-full"
-              >
-                <div className="text-3xl sm:text-4xl mb-3">{country.flag}</div>
-                <h3 className="text-sm sm:text-base font-bold text-[#1F2937] mb-1 font-[family-name:var(--font-poppins)]">{country.name}</h3>
-                <p className="text-xs sm:text-sm text-[#64748b] font-[family-name:var(--font-inter)] leading-snug">{country.tagline}</p>
-              </motion.button>
+              <Link key={country.id} href={`/countries/${country.id}`}>
+                <motion.button
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: index * 0.05 }}
+                  className="group bg-white rounded-xl border border-slate-200 p-4 sm:p-6 hover:shadow-lg hover:border-[#2F6FA5]/30 transition-all duration-300 text-left w-full"
+                >
+                  <div className="text-3xl sm:text-4xl mb-3">{country.flag}</div>
+                  <h3 className="text-sm sm:text-base font-bold text-[#1F2937] mb-1 font-[family-name:var(--font-poppins)]">{country.name}</h3>
+                  <p className="text-xs sm:text-sm text-[#64748b] font-[family-name:var(--font-inter)] leading-snug">{country.tagline}</p>
+                </motion.button>
+              </Link>
             ))}
           </div>
         </div>

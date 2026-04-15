@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { useRouter } from "@/lib/router";
+import Link from "next/link";
 import PageHero from "./page-hero";
 import {
   Phone,
@@ -33,7 +33,6 @@ const contactInfo = [
 ];
 
 export default function ContactPage() {
-  const { navigate } = useRouter();
   const { toast } = useToast();
   const [submitted, setSubmitted] = useState(false);
 
@@ -53,7 +52,7 @@ export default function ContactPage() {
         title="Contact Us"
         subtitle="Get in touch with our expert consultants. We are here to help you start your global journey."
         breadcrumbs={[
-          { label: "Home", page: "home" },
+          { label: "Home", href: "/" },
           { label: "Contact" },
         ]}
         gradient="from-[#2F6FA5] to-[#1a4a7a]"

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useRouter } from "@/lib/router";
+import Link from "next/link";
 import PageHero from "./page-hero";
 import {
   Globe,
@@ -41,15 +41,13 @@ const commitmentItems = [
 ];
 
 export default function AboutPage() {
-  const { navigate } = useRouter();
-
   return (
     <div>
       <PageHero
         title="About Home To Abroad"
         subtitle="Your trusted partner for international education, migration, and travel from Bangladesh."
         breadcrumbs={[
-          { label: "Home", page: "home" },
+          { label: "Home", href: "/" },
           { label: "About Us" },
         ]}
         gradient="from-[#2F6FA5] to-[#4DA3D9]"
@@ -192,9 +190,11 @@ export default function AboutPage() {
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
             <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4 font-[family-name:var(--font-poppins)]">Ready to Start Your Journey?</h2>
             <p className="text-lg text-white/80 mb-8 font-[family-name:var(--font-inter)]">Get in touch with us for a free consultation. We are here to help you every step of the way.</p>
-            <Button onClick={() => navigate("contact")} size="lg" className="bg-[#F59E0B] hover:bg-[#D97706] text-white font-bold rounded-xl px-8 py-4 shadow-lg hover:shadow-xl transition-all">
-              Contact Us <ArrowRight className="w-5 h-5 ml-2" />
-            </Button>
+            <Link href="/contact">
+              <Button size="lg" className="bg-[#F59E0B] hover:bg-[#D97706] text-white font-bold rounded-xl px-8 py-4 shadow-lg hover:shadow-xl transition-all">
+                Contact Us <ArrowRight className="w-5 h-5 ml-2" />
+              </Button>
+            </Link>
           </motion.div>
         </div>
       </section>

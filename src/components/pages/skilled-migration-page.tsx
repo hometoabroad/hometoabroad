@@ -1,8 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useRouter } from "@/lib/router";
-import { getCountryById } from "@/lib/country-data";
+import Link from "next/link";
 import PageHero from "./page-hero";
 import {
   Briefcase,
@@ -17,13 +16,13 @@ import { Button } from "@/components/ui/button";
 const migrationCountries = [
   {
     id: "australia",
-    flag: "🇦🇺",
+    flag: "\u{1F1E6}\u{1F1FA}",
     name: "Australia",
     pathways: ["Skilled Independent Visa (189)", "Skilled Nominated Visa (190)", "Skilled Work Regional (491)"],
   },
   {
     id: "new-zealand",
-    flag: "🇳🇿",
+    flag: "\u{1F1F3}\u{1F1FF}",
     name: "New Zealand",
     pathways: ["Skilled Migrant Category", "Work to Residence", "Essential Skills Work Visa"],
   },
@@ -47,15 +46,13 @@ const eligibilityItems = [
 ];
 
 export default function SkilledMigrationPage() {
-  const { navigate } = useRouter();
-
   return (
     <div>
       <PageHero
         title="Skilled Migration"
         subtitle="Permanent residency pathways for skilled professionals seeking to build a new life abroad."
         breadcrumbs={[
-          { label: "Home", page: "home" },
+          { label: "Home", href: "/" },
           { label: "Skilled Migration" },
         ]}
         gradient="from-[#1a4a7a] to-[#2F6FA5]"
@@ -119,9 +116,9 @@ export default function SkilledMigrationPage() {
                     </li>
                   ))}
                 </ul>
-                <Button variant="link" className="text-[#2F6FA5] mt-4 p-0 font-semibold" onClick={() => navigate(`country-${country.id}` as any)}>
+                <Link href={`/countries/${country.id}`} className="inline-flex items-center text-[#2F6FA5] mt-4 font-semibold text-sm hover:gap-2 transition-all">
                   View Details <ArrowRight className="w-4 h-4 ml-1" />
-                </Button>
+                </Link>
               </motion.div>
             ))}
           </div>
@@ -174,9 +171,11 @@ export default function SkilledMigrationPage() {
             <Briefcase className="w-12 h-12 text-[#F59E0B] mx-auto mb-6" />
             <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4 font-[family-name:var(--font-poppins)]">Ready to Check Your Eligibility?</h2>
             <p className="text-lg text-white/80 mb-8 font-[family-name:var(--font-inter)]">Book a free assessment with our migration experts. We will evaluate your profile and recommend the best pathway for your permanent residency goals.</p>
-            <Button onClick={() => navigate("contact")} size="lg" className="bg-[#F59E0B] hover:bg-[#D97706] text-white font-bold rounded-xl px-8 py-4 shadow-lg hover:shadow-xl transition-all">
-              Check Your Eligibility <ArrowRight className="w-5 h-5 ml-2" />
-            </Button>
+            <Link href="/contact">
+              <Button size="lg" className="bg-[#F59E0B] hover:bg-[#D97706] text-white font-bold rounded-xl px-8 py-4 shadow-lg hover:shadow-xl transition-all">
+                Check Your Eligibility <ArrowRight className="w-5 h-5 ml-2" />
+              </Button>
+            </Link>
           </motion.div>
         </div>
       </section>

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useRouter } from "@/lib/router";
+import Link from "next/link";
 import PageHero from "./page-hero";
 import {
   Star,
@@ -49,15 +49,13 @@ const umrahInfo = [
 ];
 
 export default function HajjUmrahPage() {
-  const { navigate } = useRouter();
-
   return (
     <div>
       <PageHero
         title="Hajj & Umrah Services"
         subtitle="Complete Hajj and Umrah packages with visa processing, accommodation, travel, and experienced guidance."
         breadcrumbs={[
-          { label: "Home", page: "home" },
+          { label: "Home", href: "/" },
           { label: "Hajj & Umrah" },
         ]}
         gradient="from-[#1a5c2a] to-[#2d8a4e]"
@@ -92,9 +90,11 @@ export default function HajjUmrahPage() {
                       </li>
                     ))}
                   </ul>
-                  <Button onClick={() => navigate("contact")} className="w-full mt-6 bg-[#2F6FA5] hover:bg-[#1a5c8a] text-white font-bold rounded-xl py-3 transition-all">
-                    Book This Package
-                  </Button>
+                  <Link href="/contact">
+                    <Button className="w-full mt-6 bg-[#2F6FA5] hover:bg-[#1a5c8a] text-white font-bold rounded-xl py-3 transition-all">
+                      Book This Package
+                    </Button>
+                  </Link>
                 </div>
               </motion.div>
             ))}
@@ -181,9 +181,11 @@ export default function HajjUmrahPage() {
             <Star className="w-12 h-12 text-[#F59E0B] mx-auto mb-6" />
             <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4 font-[family-name:var(--font-poppins)]">Ready for Your Sacred Journey?</h2>
             <p className="text-lg text-white/80 mb-8 font-[family-name:var(--font-inter)]">Contact us today to book your Hajj or Umrah package. Limited slots available — secure yours now for a blessed experience.</p>
-            <Button onClick={() => navigate("contact")} size="lg" className="bg-[#F59E0B] hover:bg-[#D97706] text-white font-bold rounded-xl px-8 py-4 shadow-lg hover:shadow-xl transition-all">
-              Book Your Package <ArrowRight className="w-5 h-5 ml-2" />
-            </Button>
+            <Link href="/contact">
+              <Button size="lg" className="bg-[#F59E0B] hover:bg-[#D97706] text-white font-bold rounded-xl px-8 py-4 shadow-lg hover:shadow-xl transition-all">
+                Book Your Package <ArrowRight className="w-5 h-5 ml-2" />
+              </Button>
+            </Link>
           </motion.div>
         </div>
       </section>

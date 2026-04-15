@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useRouter } from "@/lib/router";
+import Link from "next/link";
 import { countryList } from "@/lib/country-data";
 import PageHero from "./page-hero";
 import {
@@ -40,15 +40,13 @@ const intakeTimeline = [
 ];
 
 export default function StudyAbroadPage() {
-  const { navigate } = useRouter();
-
   return (
     <div>
       <PageHero
         title="Study Abroad Programs"
         subtitle="Pursue your education at world-class universities across 8 countries with our expert guidance."
         breadcrumbs={[
-          { label: "Home", page: "home" },
+          { label: "Home", href: "/" },
           { label: "Study Abroad" },
         ]}
       />
@@ -89,10 +87,12 @@ export default function StudyAbroadPage() {
           </motion.div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {countryList.map((country, index) => (
-              <motion.button key={country.id} initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.3, delay: index * 0.05 }} onClick={() => navigate(`country-${country.id}` as any)} className="bg-white rounded-xl p-4 sm:p-5 border border-slate-200 hover:shadow-md hover:border-[#2F6FA5]/30 transition-all text-center">
-                <div className="text-3xl mb-2">{country.flag}</div>
-                <div className="text-sm font-bold text-[#1F2937] font-[family-name:var(--font-poppins)]">{country.name}</div>
-              </motion.button>
+              <Link key={country.id} href={`/countries/${country.id}`}>
+                <motion.div initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.3, delay: index * 0.05 }} className="bg-white rounded-xl p-4 sm:p-5 border border-slate-200 hover:shadow-md hover:border-[#2F6FA5]/30 transition-all text-center">
+                  <div className="text-3xl mb-2">{country.flag}</div>
+                  <div className="text-sm font-bold text-[#1F2937] font-[family-name:var(--font-poppins)]">{country.name}</div>
+                </motion.div>
+              </Link>
             ))}
           </div>
         </div>
@@ -160,9 +160,11 @@ export default function StudyAbroadPage() {
             <GraduationCap className="w-12 h-12 text-[#F59E0B] mx-auto mb-6" />
             <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4 font-[family-name:var(--font-poppins)]">Ready to Study Abroad?</h2>
             <p className="text-lg text-white/80 mb-8 font-[family-name:var(--font-inter)]">Get a free counseling session with our expert advisors. We will help you find the right program, university, and country for your goals.</p>
-            <Button onClick={() => navigate("contact")} size="lg" className="bg-[#F59E0B] hover:bg-[#D97706] text-white font-bold rounded-xl px-8 py-4 shadow-lg hover:shadow-xl transition-all">
-              Get Free Counseling <ArrowRight className="w-5 h-5 ml-2" />
-            </Button>
+            <Link href="/contact">
+              <Button size="lg" className="bg-[#F59E0B] hover:bg-[#D97706] text-white font-bold rounded-xl px-8 py-4 shadow-lg hover:shadow-xl transition-all">
+                Get Free Counseling <ArrowRight className="w-5 h-5 ml-2" />
+              </Button>
+            </Link>
           </motion.div>
         </div>
       </section>

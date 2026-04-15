@@ -1,8 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useRouter } from "@/lib/router";
-import { countryList } from "@/lib/country-data";
+import Link from "next/link";
 import PageHero from "./page-hero";
 import {
   Briefcase,
@@ -22,12 +21,12 @@ const workPermitTypes = [
 ];
 
 const workCountries = [
-  { id: "australia", flag: "🇦🇺", name: "Australia", details: "Post-study work up to 4 years, employer-sponsored options, skilled worker pathways" },
-  { id: "new-zealand", flag: "🇳🇿", name: "New Zealand", details: "Post-study work up to 3 years, essential skills visa, work to residence pathway" },
-  { id: "malaysia", flag: "🇲🇾", name: "Malaysia", details: "Employment pass, professional visit pass, growing job market in tech and finance" },
-  { id: "italy", flag: "🇮🇹", name: "Italy", details: "EU work permit, seasonal work, self-employment options with Schengen access" },
-  { id: "malta", flag: "🇲🇹", name: "Malta", details: "Single permit for work and residence, growing iGaming and fintech sectors" },
-  { id: "hungary", flag: "🇭🇺", name: "Hungary", details: "Work permit with employer sponsorship, EU residence permit, affordable living" },
+  { id: "australia", flag: "\u{1F1E6}\u{1F1FA}", name: "Australia", details: "Post-study work up to 4 years, employer-sponsored options, skilled worker pathways" },
+  { id: "new-zealand", flag: "\u{1F1F3}\u{1F1FF}", name: "New Zealand", details: "Post-study work up to 3 years, essential skills visa, work to residence pathway" },
+  { id: "malaysia", flag: "\u{1F1F2}\u{1F1FE}", name: "Malaysia", details: "Employment pass, professional visit pass, growing job market in tech and finance" },
+  { id: "italy", flag: "\u{1F1EE}\u{1F1F9}", name: "Italy", details: "EU work permit, seasonal work, self-employment options with Schengen access" },
+  { id: "malta", flag: "\u{1F1F2}\u{1F1F9}", name: "Malta", details: "Single permit for work and residence, growing iGaming and fintech sectors" },
+  { id: "hungary", flag: "\u{1F1ED}\u{1F1FA}", name: "Hungary", details: "Work permit with employer sponsorship, EU residence permit, affordable living" },
 ];
 
 const processSteps = [
@@ -39,15 +38,13 @@ const processSteps = [
 ];
 
 export default function WorkPermitPage() {
-  const { navigate } = useRouter();
-
   return (
     <div>
       <PageHero
         title="Work Permit Services"
         subtitle="Secure your work authorization and start building your international career with confidence."
         breadcrumbs={[
-          { label: "Home", page: "home" },
+          { label: "Home", href: "/" },
           { label: "Work Permit" },
         ]}
         gradient="from-[#00A86B] to-[#006B3F]"
@@ -85,16 +82,18 @@ export default function WorkPermitPage() {
           </motion.div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {workCountries.map((country, index) => (
-              <motion.div key={country.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: index * 0.08 }} className="bg-white rounded-xl p-6 border border-slate-200 hover:shadow-md transition-shadow">
-                <div className="flex items-center gap-3 mb-3">
-                  <span className="text-2xl">{country.flag}</span>
-                  <h3 className="text-lg font-bold text-[#1F2937] font-[family-name:var(--font-poppins)]">{country.name}</h3>
-                </div>
-                <p className="text-sm text-[#64748b] leading-relaxed font-[family-name:var(--font-inter)]">{country.details}</p>
-                <Button variant="link" className="text-[#2F6FA5] p-0 mt-3 font-semibold" onClick={() => navigate(`country-${country.id}` as any)}>
-                  Learn More <ArrowRight className="w-4 h-4 ml-1" />
-                </Button>
-              </motion.div>
+              <Link key={country.id} href={`/countries/${country.id}`}>
+                <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: index * 0.08 }} className="bg-white rounded-xl p-6 border border-slate-200 hover:shadow-md transition-shadow">
+                  <div className="flex items-center gap-3 mb-3">
+                    <span className="text-2xl">{country.flag}</span>
+                    <h3 className="text-lg font-bold text-[#1F2937] font-[family-name:var(--font-poppins)]">{country.name}</h3>
+                  </div>
+                  <p className="text-sm text-[#64748b] leading-relaxed font-[family-name:var(--font-inter)]">{country.details}</p>
+                  <span className="inline-flex items-center text-[#2F6FA5] mt-3 font-semibold text-sm hover:gap-2 transition-all">
+                    Learn More <ArrowRight className="w-4 h-4 ml-1" />
+                  </span>
+                </motion.div>
+              </Link>
             ))}
           </div>
         </div>
@@ -130,9 +129,11 @@ export default function WorkPermitPage() {
             <Briefcase className="w-12 h-12 text-[#F59E0B] mx-auto mb-6" />
             <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4 font-[family-name:var(--font-poppins)]">Ready to Work Abroad?</h2>
             <p className="text-lg text-white/80 mb-8 font-[family-name:var(--font-inter)]">Let our experts help you secure a work permit and launch your international career. Free consultation available.</p>
-            <Button onClick={() => navigate("contact")} size="lg" className="bg-[#F59E0B] hover:bg-[#D97706] text-white font-bold rounded-xl px-8 py-4 shadow-lg hover:shadow-xl transition-all">
-              Apply for Work Permit <ArrowRight className="w-5 h-5 ml-2" />
-            </Button>
+            <Link href="/contact">
+              <Button size="lg" className="bg-[#F59E0B] hover:bg-[#D97706] text-white font-bold rounded-xl px-8 py-4 shadow-lg hover:shadow-xl transition-all">
+                Apply for Work Permit <ArrowRight className="w-5 h-5 ml-2" />
+              </Button>
+            </Link>
           </motion.div>
         </div>
       </section>

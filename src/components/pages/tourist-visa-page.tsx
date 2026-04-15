@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useRouter } from "@/lib/router";
+import Link from "next/link";
 import PageHero from "./page-hero";
 import {
   Globe,
@@ -48,15 +48,13 @@ const requirements = [
 ];
 
 export default function TouristVisaPage() {
-  const { navigate } = useRouter();
-
   return (
     <div>
       <PageHero
         title="Tourist Visa Services"
         subtitle="Hassle-free tourist, family visit, and business visa assistance for your international travel needs."
         breadcrumbs={[
-          { label: "Home", page: "home" },
+          { label: "Home", href: "/" },
           { label: "Tourist Visa" },
         ]}
         gradient="from-[#16A34A] to-[#0D7A3A]"
@@ -159,9 +157,11 @@ export default function TouristVisaPage() {
             <Globe className="w-12 h-12 text-[#F59E0B] mx-auto mb-6" />
             <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4 font-[family-name:var(--font-poppins)]">Planning to Travel?</h2>
             <p className="text-lg text-white/80 mb-8 font-[family-name:var(--font-inter)]">Let us handle your tourist visa application so you can focus on planning your trip. Expert guidance and fast processing guaranteed.</p>
-            <Button onClick={() => navigate("contact")} size="lg" className="bg-[#F59E0B] hover:bg-[#D97706] text-white font-bold rounded-xl px-8 py-4 shadow-lg hover:shadow-xl transition-all">
-              Apply for Tourist Visa <ArrowRight className="w-5 h-5 ml-2" />
-            </Button>
+            <Link href="/contact">
+              <Button size="lg" className="bg-[#F59E0B] hover:bg-[#D97706] text-white font-bold rounded-xl px-8 py-4 shadow-lg hover:shadow-xl transition-all">
+                Apply for Tourist Visa <ArrowRight className="w-5 h-5 ml-2" />
+              </Button>
+            </Link>
           </motion.div>
         </div>
       </section>

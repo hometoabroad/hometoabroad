@@ -1,13 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { useRouter } from "@/lib/router";
+import Link from "next/link";
 
 interface PageHeroProps {
   title: string;
   subtitle: string;
-  breadcrumbs: { label: string; page?: string }[];
+  breadcrumbs: { label: string; href?: string }[];
   gradient?: string;
 }
 
@@ -17,8 +16,6 @@ export default function PageHero({
   breadcrumbs,
   gradient = "from-[#2F6FA5] to-[#1a4a7a]",
 }: PageHeroProps) {
-  const { navigate } = useRouter();
-
   return (
     <section className={`relative bg-gradient-to-r ${gradient} py-16 sm:py-20 lg:py-28 overflow-hidden`}>
       {/* Decorative elements */}
@@ -39,13 +36,13 @@ export default function PageHero({
               {breadcrumbs.map((crumb, index) => (
                 <li key={index} className="flex items-center gap-2">
                   {index > 0 && <span className="text-white/40">/</span>}
-                  {crumb.page ? (
-                    <button
-                      onClick={() => navigate(crumb.page as any)}
+                  {crumb.href ? (
+                    <Link
+                      href={crumb.href}
                       className="hover:text-white transition-colors"
                     >
                       {crumb.label}
-                    </button>
+                    </Link>
                   ) : (
                     <span className="text-white font-medium">{crumb.label}</span>
                   )}

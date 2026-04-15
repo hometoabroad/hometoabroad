@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useRouter, type Page } from "@/lib/router";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { getCountryById } from "@/lib/country-data";
 import PageHero from "./page-hero";
 import {
@@ -20,7 +21,7 @@ interface CountryPageProps {
 }
 
 export default function CountryPage({ country }: CountryPageProps) {
-  const { navigate } = useRouter();
+  const router = useRouter();
   const data = getCountryById(country);
 
   if (!data) {
@@ -29,9 +30,11 @@ export default function CountryPage({ country }: CountryPageProps) {
         <div className="text-center">
           <h2 className="text-2xl font-bold text-[#1F2937] mb-4 font-[family-name:var(--font-poppins)]">Country Not Found</h2>
           <p className="text-[#64748b] mb-6 font-[family-name:var(--font-inter)]">The country you are looking for does not exist.</p>
-          <Button onClick={() => navigate("home")} className="bg-[#2F6FA5] hover:bg-[#1a5c8a] text-white font-bold rounded-xl">
-            Go Home
-          </Button>
+          <Link href="/">
+            <Button className="bg-[#2F6FA5] hover:bg-[#1a5c8a] text-white font-bold rounded-xl">
+              Go Home
+            </Button>
+          </Link>
         </div>
       </div>
     );
@@ -43,7 +46,7 @@ export default function CountryPage({ country }: CountryPageProps) {
         title={`${data.flag} ${data.name}`}
         subtitle={data.tagline}
         breadcrumbs={[
-          { label: "Home", page: "home" },
+          { label: "Home", href: "/" },
           { label: data.name },
         ]}
         gradient={data.gradient}
@@ -193,9 +196,11 @@ export default function CountryPage({ country }: CountryPageProps) {
             <p className="text-lg text-white/80 mb-8 font-[family-name:var(--font-inter)]">
               Our expert consultants specialize in {data.name} immigration and education. Book a free consultation to discuss your options.
             </p>
-            <Button onClick={() => navigate("contact")} size="lg" className="bg-[#F59E0B] hover:bg-[#D97706] text-white font-bold rounded-xl px-8 py-4 shadow-lg hover:shadow-xl transition-all">
-              Get Free Consultation <ArrowRight className="w-5 h-5 ml-2" />
-            </Button>
+            <Link href="/contact">
+              <Button size="lg" className="bg-[#F59E0B] hover:bg-[#D97706] text-white font-bold rounded-xl px-8 py-4 shadow-lg hover:shadow-xl transition-all">
+                Get Free Consultation <ArrowRight className="w-5 h-5 ml-2" />
+              </Button>
+            </Link>
           </motion.div>
         </div>
       </section>

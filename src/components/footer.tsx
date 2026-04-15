@@ -2,6 +2,7 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
+import Link from "next/link";
 import {
   Facebook,
   Twitter,
@@ -16,25 +17,24 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useRouter, type Page } from "@/lib/router";
 
 const services = [
-  { label: "Study Abroad Programs", page: "study-abroad" as Page },
-  { label: "Skilled Migration", page: "skilled-migration" as Page },
-  { label: "Work Permit", page: "work-permit" as Page },
-  { label: "Tourist Visa Support", page: "tourist-visa" as Page },
-  { label: "Hajj & Umrah", page: "hajj-umrah" as Page },
+  { label: "Study Abroad Programs", href: "/study-abroad" },
+  { label: "Skilled Migration", href: "/skilled-migration" },
+  { label: "Work Permit", href: "/work-permit" },
+  { label: "Tourist Visa Support", href: "/tourist-visa" },
+  { label: "Hajj & Umrah", href: "/hajj-umrah" },
 ];
 
 const destinations = [
-  { label: "Australia", page: "country-australia" as Page },
-  { label: "New Zealand", page: "country-new-zealand" as Page },
-  { label: "Malaysia", page: "country-malaysia" as Page },
-  { label: "Italy", page: "country-italy" as Page },
-  { label: "Austria", page: "country-austria" as Page },
-  { label: "Czech Republic", page: "country-czech-republic" as Page },
-  { label: "Malta", page: "country-malta" as Page },
-  { label: "Hungary", page: "country-hungary" as Page },
+  { label: "Australia", href: "/countries/australia" },
+  { label: "New Zealand", href: "/countries/new-zealand" },
+  { label: "Malaysia", href: "/countries/malaysia" },
+  { label: "Italy", href: "/countries/italy" },
+  { label: "Austria", href: "/countries/austria" },
+  { label: "Czech Republic", href: "/countries/czech-republic" },
+  { label: "Malta", href: "/countries/malta" },
+  { label: "Hungary", href: "/countries/hungary" },
 ];
 
 const socialLinks = [
@@ -49,7 +49,6 @@ export default function Footer() {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-50px" });
   const [email, setEmail] = useState("");
-  const { navigate } = useRouter();
 
   return (
     <footer ref={ref} className="bg-[#1a2f4e] text-white">
@@ -92,9 +91,9 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
           {/* About Column */}
           <div>
-            <button onClick={() => navigate("home")} className="mb-5">
+            <Link href="/" className="mb-5 block">
               <img src="/images/logo-main.png" alt="Home To Abroad" className="h-28 w-auto object-contain" />
-            </button>
+            </Link>
             <p className="text-sm text-white/60 leading-relaxed mb-6 font-[family-name:var(--font-inter)]">
               Your trusted partner for international education, migration, and travel from Bangladesh. We help you go from home to abroad with confidence.
             </p>
@@ -115,10 +114,10 @@ export default function Footer() {
             <h4 className="font-bold text-white mb-5 font-[family-name:var(--font-poppins)]">Our Services</h4>
             <ul className="space-y-3">
               {services.map((service) => (
-                <li key={service.page}>
-                  <button onClick={() => navigate(service.page)} className="text-sm text-white/60 hover:text-[#F59E0B] transition-colors font-[family-name:var(--font-inter)]">
+                <li key={service.href}>
+                  <Link href={service.href} className="text-sm text-white/60 hover:text-[#F59E0B] transition-colors font-[family-name:var(--font-inter)]">
                     {service.label}
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -129,10 +128,10 @@ export default function Footer() {
             <h4 className="font-bold text-white mb-5 font-[family-name:var(--font-poppins)]">Destinations</h4>
             <ul className="space-y-3">
               {destinations.map((dest) => (
-                <li key={dest.page}>
-                  <button onClick={() => navigate(dest.page)} className="text-sm text-white/60 hover:text-[#F59E0B] transition-colors font-[family-name:var(--font-inter)]">
+                <li key={dest.href}>
+                  <Link href={dest.href} className="text-sm text-white/60 hover:text-[#F59E0B] transition-colors font-[family-name:var(--font-inter)]">
                     {dest.label}
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -155,9 +154,11 @@ export default function Footer() {
                 <a href="mailto:hometoabroadbd@gmail.com" className="hover:text-[#F59E0B] transition-colors">hometoabroadbd@gmail.com</a>
               </li>
               <li className="pt-2">
-                <Button onClick={() => navigate("contact")} size="sm" className="bg-[#F59E0B] hover:bg-[#D97706] text-white font-semibold rounded-lg text-sm">
-                  <Plane className="w-4 h-4 mr-2" /> Book Consultation
-                </Button>
+                <Link href="/contact">
+                  <Button size="sm" className="bg-[#F59E0B] hover:bg-[#D97706] text-white font-semibold rounded-lg text-sm">
+                    <Plane className="w-4 h-4 mr-2" /> Book Consultation
+                  </Button>
+                </Link>
               </li>
             </ul>
           </div>
