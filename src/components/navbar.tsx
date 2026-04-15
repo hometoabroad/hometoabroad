@@ -62,28 +62,12 @@ export default function Navbar() {
             }}
             className="flex items-center gap-2 group"
           >
-            <div className="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0">
+            <div className="h-11 lg:h-14 w-auto flex-shrink-0">
               <img
-                src="/images/logo.png"
+                src="/images/logo-vertical.png"
                 alt="Home To Abroad"
-                className="w-full h-full object-contain"
+                className="h-full w-auto object-contain"
               />
-            </div>
-            <div className="flex flex-col">
-              <span
-                className={`font-bold text-base lg:text-lg leading-tight font-[family-name:var(--font-poppins)] ${
-                  scrolled ? "text-[#2F6FA5]" : "text-white"
-                }`}
-              >
-                Home To Abroad
-              </span>
-              <span
-                className={`text-[10px] lg:text-xs leading-tight ${
-                  scrolled ? "text-[#64748b]" : "text-white/70"
-                }`}
-              >
-                Migration & Education Experts
-              </span>
             </div>
           </a>
 
@@ -146,16 +130,13 @@ export default function Navbar() {
                 {/* Mobile header */}
                 <div className="flex items-center justify-between p-4 border-b">
                   <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-lg overflow-hidden">
+                    <div className="h-9 w-auto">
                       <img
-                        src="/images/logo.png"
+                        src="/images/logo-vertical.png"
                         alt="Home To Abroad"
-                        className="w-full h-full object-contain"
+                        className="h-full w-auto object-contain"
                       />
                     </div>
-                    <span className="font-bold text-[#2F6FA5] text-lg font-[family-name:var(--font-poppins)]">
-                      Home To Abroad
-                    </span>
                   </div>
                   <Button
                     variant="ghost"

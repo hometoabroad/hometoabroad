@@ -98,20 +98,13 @@ export default function Footer() {
           <div>
             <button
               onClick={scrollToHome}
-              className="flex items-center gap-2 mb-5"
+              className="mb-5"
             >
-              <div className="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-white/10 p-1">
-                <img
-                  src="/images/logo.png"
-                  alt="Home To Abroad"
-                  className="w-full h-full object-contain"
-                />
-              </div>
-              <div className="text-left">
-                <span className="font-bold text-lg text-white font-[family-name:var(--font-poppins)]">
-                  Home To Abroad
-                </span>
-              </div>
+              <img
+                src="/images/logo-main.png"
+                alt="Home To Abroad"
+                className="h-28 w-auto object-contain"
+              />
             </button>
             <p className="text-sm text-white/60 leading-relaxed mb-6 font-[family-name:var(--font-inter)]">
               Your trusted partner for international education and migration.

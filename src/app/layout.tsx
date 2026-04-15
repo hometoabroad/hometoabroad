@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Home To Abroad" }],
   icons: {
-    icon: "/images/logo.png",
+    icon: "/images/logo-main.png",
   },
   openGraph: {
     title: "Home To Abroad — Your Future Begins Here",
